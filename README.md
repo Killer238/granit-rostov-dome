@@ -154,14 +154,27 @@ var FORM_ENDPOINT = 'https://example.com/api/lead'; // ваш обработчи
 
 ## Публикация
 
-Сайт статический, сборка не нужна. Исходники опубликованы в репозитории `Killer238/granit-rostov-dome` (ветка `main`).
-Вариант 1 — **GitHub Pages** (живое демо):
+Сайт статический, сборка не нужна. Исходники — в репозитории `Killer238/granit-rostov-dome` (ветка `main`),
+живое демо — <https://killer238.github.io/granit-rostov-dome/> (GitHub Pages, ветка публикации `gh-pages`, папка `/`).
+Этот адрес уже прописан в `canonical`, `og:url`, `og:image`, JSON-LD, `robots.txt`, `sitemap.xml` и на обложке `og-cover.jpg`.
 
-1. Settings → Pages → Source: `Deploy from a branch`, ветка `main`, папка `/ (root)` → Save.
-2. Через 1–2 минуты сайт откроется по адресу `https://killer238.github.io/granit-rostov-dome/`. Этот адрес уже прописан
-   в `canonical`, `og:url`, `og:image`, JSON-LD, `robots.txt`, `sitemap.xml` и на обложке `og-cover.jpg`.
-3. Для своего домена: Settings → Pages → Custom domain, затем замените URL в перечисленных местах на домен
-   и пересоберите обложку (`python tools/make_og.py`).
+**Как обновлять сайт.** Сейчас ветки `main` и `gh-pages` совпадают, а Pages публикует `gh-pages`. После правок в `main`
+отправьте изменения в обе ветки одной командой:
+
+```powershell
+git push origin main main:gh-pages
+```
+
+Можно упростить: Settings → Pages → Branch → переключить на `main` / `/ (root)` → Save. Тогда Pages будет публиковать
+`main` напрямую, хватит обычного `git push origin main`, а ветку `gh-pages` можно удалить.
+
+**Свой домен.** Settings → Pages → Custom domain, затем замените `https://killer238.github.io/granit-rostov-dome/`
+в `canonical`, `og:url`, `og:image`, JSON-LD (`@id`, `url`), `robots.txt`, `sitemap.xml` и в подписи обложки
+(`tools/make_og.py`, затем `python tools/make_og.py`), обновите `lastmod` в `sitemap.xml`.
+
+На GitHub Pages в публикуемую ветку попадает и папка `tools/` — для работы сайта она не нужна и закрыта в `robots.txt`.
+Если не хотите её публиковать, собирайте ветку публикации только из `index.html`, `privacy.html`, `credits.html`,
+`robots.txt`, `sitemap.xml`, `css/`, `js/`, `assets/`.
 
 Вариант 2 — обычный хостинг: загрузите только
 
