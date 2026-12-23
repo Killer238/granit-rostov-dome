@@ -1,0 +1,10 @@
+# Служебные и временные файлы
+__pycache__/
+*.pyc
+tools/_og.html
+tools/preview.png
+
+# Секреты и локальные настройки
+.env
+.env.*
+token.txt
