@@ -114,7 +114,7 @@ NC/ND — нельзя).
 | Почта `info@granit-rostov.ru` | `index.html`, `privacy.html` | Рабочая почта |
 | Адрес «ул. Портовая, 14, офис 3», индекс 344000 | `index.html` (контакты, футер, JSON-LD), `privacy.html` | Фактический адрес |
 | Реквизиты «ИП Иванов И. И.», ИНН, ОГРНИП | футер `index.html`, `privacy.html`, `credits.html` | Реальные ИП/ООО, ИНН, ОГРНИП/ОГРН |
-| Домен `https://granit-rostov.ru/` | `canonical`, `og:url`, `og:image`, JSON-LD в `index.html`; `robots.txt`, `sitemap.xml`; подпись на обложке в `tools/make_og.py` | Ваш домен (или адрес GitHub Pages — см. «Публикация»); обновите `lastmod` в `sitemap.xml` |
+| Адрес сайта `https://killer238.github.io/granit-rostov-dome/` | `canonical`, `og:url`, `og:image`, JSON-LD (`@id`, `url`) в `index.html`; `robots.txt`, `sitemap.xml`; подпись на обложке в `tools/make_og.py` | Сейчас указан адрес GitHub Pages. При подключении своего домена замените его во всех перечисленных местах, обновите `lastmod` в `sitemap.xml` и пересоберите обложку |
 | Карта | `<iframe … yandex.ru/map-widget…>` в `#contacts` и координаты `geo` в JSON-LD | Возьмите код виджета из Яндекс.Карт для своего адреса; поменяйте `ll`, `pt` и координаты в JSON-LD |
 | Часы работы «Ежедневно, 9:00–19:00» | `index.html`, JSON-LD, `privacy.html` | Ваш график |
 | Цены 34 900 / 49 900 / 74 900 / 64 900 ₽ | секция `#prices`, `option` в форме, `title`/`description`/`og:*`, JSON-LD `makesOffer`, сноска | Актуальный прайс — в тексте, форме, мета-тегах и микроразметке |
@@ -154,12 +154,14 @@ var FORM_ENDPOINT = 'https://example.com/api/lead'; // ваш обработчи
 
 ## Публикация
 
-Сайт статический, сборка не нужна. Вариант 1 — **GitHub Pages** (репозиторий `Killer238/granit-rostov-dome`):
+Сайт статический, сборка не нужна. Исходники опубликованы в репозитории `Killer238/granit-rostov-dome` (ветка `main`).
+Вариант 1 — **GitHub Pages** (живое демо):
 
 1. Settings → Pages → Source: `Deploy from a branch`, ветка `main`, папка `/ (root)` → Save.
-2. Через 1–2 минуты сайт откроется по адресу `https://killer238.github.io/granit-rostov-dome/`.
-   При необходимости поправьте под этот адрес `canonical`, `og:url`, `og:image`, JSON-LD (`@id`, `url`), `robots.txt` и `sitemap.xml`.
-3. Для своего домена: Settings → Pages → Custom domain, затем замените URL в перечисленных местах на домен.
+2. Через 1–2 минуты сайт откроется по адресу `https://killer238.github.io/granit-rostov-dome/`. Этот адрес уже прописан
+   в `canonical`, `og:url`, `og:image`, JSON-LD, `robots.txt`, `sitemap.xml` и на обложке `og-cover.jpg`.
+3. Для своего домена: Settings → Pages → Custom domain, затем замените URL в перечисленных местах на домен
+   и пересоберите обложку (`python tools/make_og.py`).
 
 Вариант 2 — обычный хостинг: загрузите только
 

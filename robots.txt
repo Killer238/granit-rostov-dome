@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://granit-rostov.ru/sitemap.xml
+Sitemap: https://killer238.github.io/granit-rostov-dome/sitemap.xml

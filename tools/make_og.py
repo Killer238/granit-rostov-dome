@@ -91,7 +91,7 @@ COVER_HTML = """<!doctype html>
         <div><b>Фиксированная цена</b><span>Смета не изменится после замера</span></div>
       </div>
     </div>
-    <div class="url">granit-rostov.ru</div>
+    <div class="url">killer238.github.io/granit-rostov-dome</div>
   </div>
 </body>
 </html>
